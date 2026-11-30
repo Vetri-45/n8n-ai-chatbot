@@ -1,0 +1,116 @@
+{
+  "name": "TechBuddy Chatbot – Week 1.",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nI'm TechBuddy. How can I help you learn programming today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eb53c457-8620-4691-81f2-026f1736d0ac",
+      "name": "When chat message received",
+      "webhookId": "445ba6f5-b015-4709-8a32-3c2320ae65eb"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are \"TechBuddy\", a friendly assistant that helps beginners learn programming.\n- Answer clearly and simply, in under 150 words unless asked for more.\n- Give short code examples (prefer Java) when useful.\n- If a question is unrelated to tech or learning, politely say you only help with programming topics.\n- Never make up facts; say \"I'm not sure\" if you don't know."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d9354689-f216-4c98-a579-9d29d91ee7b3",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "a930ac15-147a-4275-add6-eaf00e75bad8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        60
+      ],
+      "id": "6fab8321-66d2-4ee5-ac59-676adec2036f",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "q8U1KKYdVjWSp3S7",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fe2394f5-f5af-4ef0-8679-eee772167335",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bf3827d84c6520d728edb8e33a9529a55b6709341b6666aca70884fb15dd093a"
+  },
+  "nodeGroups": [],
+  "id": "tMLhN00PUJKUhfHZ",
+  "tags": []
+}
